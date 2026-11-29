@@ -12,7 +12,7 @@ const REPO = "popoff-lists";
 const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/`;
 const MAX_PACK_BYTES = 6 * 1024 * 1024;
 const MAX_INDEX_PACKAGES = 100;
-const PUBLIC_KEY_DER_B64 = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAroJLI+9YBL4bNZBVdGFmeJELBgMwijIS7Ij6A79oWgBLSK22AMq3BqyOo+7eE0ojWuA+KItBWSzYEcHZCw+js3GI+Uxb1RiXsGqWRGk7j1Sovyu9TlkR+eFStYmHa02hBk8Gh/rwmzOkKa9ypYnbCmmC4htWoJT9OEbJTmrxJt09b2fjWaerget8wxV2JDErlool2aRGK/U6QXnuCbN2vQS3B7VzGGSXy+pGYpMmqas3X/KtSeSASWYtinjgz2GJ6q/b9xPIyZSOjdAhdkZsPUTLFYjkzyWkHCctyxOha/lJTgP9AWClCu52QKmBSQKxBiRM9RBsttNzG6z8OWcLPQIDAQAB";
+const PUBLIC_KEY_DER_B64 = "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA3BPS7qSlUh7bYxkXiZ3qYubAjIY+fdTstVNRpLw8mEpXCfVzadyO72BHM321OfZyM7vqhIgxcs3eX/suUQbtXzQCGCZbTWFz33quTrc1gaLjYGWJRDQP5b9SDhBK6ukf2/t0JDjXvdzjBhm9TwVzhbMBDH7EXaPUuDNDFBCrgjqPo/CCD+Ox7A8VUPvsgGf2uUjcv9hf2stUK+AOd6IQ3hIyFdGniG47YWqf6xhjAFcrpzD5GQXnZ1ee/ZGWOkjuqHUNC0frj35Vn1bdFs4tDoIFf+2i035u4HsvluCqoVui/V+DgrGnpxByfYJ74OAvIvhgWme8s/ZxX2KO1rYTNOM7heKAOUjlCwbsk0ZCvK7rr+kiNPLu/q2SaPk5s4064dRQzrOgXVDX3zKGLenU6tzwsVmwaQaUnIUVUtMuqVjebO0wE314r8L55/gCVG9ZYOqgrwJW6JqEJ3p+fdRQl6Ef6KA4HKgfQKfzzyQL7I2dr1CHPvbmLT2O0gYGiJJtAgMBAAE=";
 
 function canonicalize(value) {
   if (Array.isArray(value)) return "[" + value.map(canonicalize).join(",") + "]";
@@ -91,7 +91,15 @@ function validatePackage(file) {
 }
 
 const files = fs.readdirSync(process.cwd()).filter((name) => name.toLowerCase().endsWith(".popoff")).sort();
-if (!files.length) throw new Error("No se encontró ningún paquete .popoff; no se modificó index.json.");
+if (!files.length) {
+  const index = { project: "PopOff", format: 1, packages: [] };
+  const target = path.join(process.cwd(), "index.json");
+  const temporary = target + ".tmp";
+  fs.writeFileSync(temporary, JSON.stringify(index, null, 2) + "\n", { encoding: "utf8", flag: "w" });
+  fs.renameSync(temporary, target);
+  console.log("Índice vacío: no hay paquetes firmados con la clave activa. La publicación permanece pausada.");
+  process.exit(0);
+}
 
 const packages = files.map(validatePackage);
 packages.sort((a, b) => b._stamp.key.localeCompare(a._stamp.key) || b._stamp.rank - a._stamp.rank || b.listVersion - a.listVersion);
