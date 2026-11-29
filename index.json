@@ -1,13 +1,5 @@
 {
   "project": "PopOff",
   "format": 1,
-  "packages": [
-    {
-      "file": "29112026.0012C.popoff",
-      "listVersion": 1,
-      "updated": "2026-11-29",
-      "minExtension": "1.0.10",
-      "url": "https://raw.githubusercontent.com/xGalamothx/popoff-lists/main/29112026.0012C.popoff"
-    }
-  ]
+  "packages": []
 }
