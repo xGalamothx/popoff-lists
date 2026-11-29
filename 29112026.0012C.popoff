@@ -1,0 +1,30 @@
+{
+  "format": "bp-lists",
+  "schema": 1,
+  "name": "PopOff DEV 29112026.0012C",
+  "listVersion": 1,
+  "updated": "2026-11-29",
+  "minExtension": "1.0.10",
+  "lists": {
+    "fullBlockSites": [
+      "ww4.animeonline.ninja"
+    ],
+    "blacklist": [],
+    "whitelist": [],
+    "permanentBlacklist": [],
+    "hidden": [],
+    "authAllowlist": [],
+    "neverBlock": [],
+    "safeSelectors": [],
+    "remove": {
+      "fullBlockSites": [],
+      "blacklist": [],
+      "whitelist": []
+    }
+  },
+  "integrity": "sha256-8a3ea4e28b14943bf59d109fba4a2013a0bec8c1da50434a82f853d7e9b2c735",
+  "signature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "value": "oESyyywwFSo2u5h8Vqxc9fRHkWxYN3bkfC8nv60rZk4Y2LjOWiu2nwyix8as63TczLy5d68bwb4sM0gqqsiPVThpru8PG1vbzsECx6ko3Qkf3DMj+civ68JdA4b+Paj45mjX+MBJsTlr5njqWvidg/cHsSEC2XwBAHhVLQB5M3mR/J+PQH2JOcFnLcslg9aWwn+6kADrzROzXrnr8614voL9eEpOKBv759zRI72BR8wNn6FlBKg6nu/eDSl0L9CpxdntlXaAN5H9rcW7pLlE5JbyGzTCA2J+cuL30nVBC6EOgIQnqJVjfIJCAHzVCXFmO8lMDbIEHoWjEqjHndD4OEkl9OXST4vQvyou02BKkrp4zXXxS70d6t7bDFZ4BGi77fovnRKRbEGbwg4RGDBO8YWQjew5qHqFdabEYbvGp7ExLgKbLzM6J7PAWHcjT3KQgaYLVKZ/YtEJmNc8jbukhxgSWBGV9xtFx+DxjZSpbVUYNNzUCt63Nl45/uABzH1k"
+  }
+}
